@@ -1,0 +1,8 @@
+{
+  "name": "mirrorstack",
+  "version": "0.1.0",
+  "description": "One skill, mirrorstack-module, for writing MirrorStack module code with the Go SDK. The mirrorstack CLI is the source of truth for commands.",
+  "author": { "name": "MirrorStack", "url": "https://mirrorstack.ai" },
+  "repository": "https://github.com/mirrorstack-ai/mirrorstack-skills",
+  "keywords": ["mirrorstack", "module", "go", "sdk", "cli"]
+}

@@ -1,0 +1,9 @@
+{
+  "mirrorstack-module": [
+    "concepts/module-structure.md",
+    "guides/create-module.md",
+    "guides/deploy.md",
+    "guides/run-dev.md",
+    "troubleshooting.md"
+  ]
+}

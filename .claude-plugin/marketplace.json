@@ -1,0 +1,14 @@
+{
+  "name": "mirrorstack-skills",
+  "description": "An agent skill for writing MirrorStack modules with the Go SDK. The mirrorstack CLI does everything else.",
+  "owner": { "name": "MirrorStack", "url": "https://mirrorstack.ai" },
+  "plugins": [
+    {
+      "name": "mirrorstack",
+      "source": "./",
+      "description": "Write and change MirrorStack module code with the Go SDK: routes, permissions, migrations, events, cron, agent tools and labels. Commands come from the mirrorstack CLI itself.",
+      "category": "Developer Tools",
+      "tags": ["mirrorstack", "go", "module", "sdk", "cli"]
+    }
+  ]
+}

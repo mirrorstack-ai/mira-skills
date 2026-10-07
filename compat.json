@@ -1,0 +1,10 @@
+{
+  "cli": {
+    "repo": "mirrorstack-ai/mirrorstack-cli",
+    "ref": "dd2197a857a386bf9907385e6ac6c9105968b5b6",
+    "version": "0.3.0"
+  },
+  "sdk": { "repo": "mirrorstack-ai/app-module-sdk", "tag": "v0.4.20" },
+  "go": "1.26",
+  "docs": { "repo": "mirrorstack-ai/mirrorstack-docs", "sha": "048e9a1920f3e14264cb2dbe7ce48e20abdb5538" }
+}
