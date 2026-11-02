@@ -9,8 +9,11 @@ All notable changes to the skill are listed here. The plugin version lives only 
   and handlers, scopes and permissions, migrations and the `Versions` map, events, cron, MCP agent tools,
   labels), keeps the SDK API map and the list of removed APIs, and fixes the errors that need a code change.
 - CLI first: the skill hands usage to `mirrorstack --help` and never restates flags, defaults or command
-  output. Anything outward or irreversible (deploy, move, rename, redeploy, website deploy, uninstall,
-  deleting data) is shown as the exact command and runs only after the user's explicit yes.
+  output. A deploy-like command (`module deploy`, `module move`, `module redeploy`, `apps web deploy`) is
+  shown as the exact command and handed to the user to run in their own terminal — the agent never runs
+  it (owner's rule, revisit when the module design and implement workflow is stable). Anything else outward
+  or irreversible (rename, uninstall, deleting data) is shown as the exact command and runs only after the
+  user's explicit yes.
 - Checks: `scripts/validate-skills.sh`, `scripts/check-links.sh`, `scripts/check-internal.sh` and
   `scripts/check-cli-refs.sh` (every command name, flag and `ms.` symbol exists in the public CLI and SDK,
   and the skill carries no flag table copied from `--help`).

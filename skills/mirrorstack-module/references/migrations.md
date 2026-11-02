@@ -117,7 +117,7 @@ Local run:
 Installed app:
 1. Was the version deployed? Deploying records a version and makes it available but puts it in no app. An app stays on its version until someone moves it, unless its `Module updates` setting is `Always update`.
 2. Was the file under `sql/` when that version was built? A file added after the deploy is in no deployed version. Its `Versions` entry should hold the number too, though the release does not check it.
-3. Was the app moved to that version? The console offers `Update to <version>` when the latest version differs from the installed one (not when another installed module holds it back). A move from the CLI is a gated step (SKILL.md).
+3. Was the app moved to that version? The console offers `Update to <version>` when the latest version differs from the installed one (not when another installed module holds it back). A move from the CLI (`module move`) is a hand-off: the user runs it themselves, never the agent (SKILL.md).
 4. Did the move report a migration error? The SDK prefixes it with `mirrorstack/migration: apply <n>:`.
 
 ## 7. Failed migrations and rollbacks

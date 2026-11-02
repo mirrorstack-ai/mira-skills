@@ -34,10 +34,12 @@ The skill starts by itself when you work on a module. In Claude Code you can als
 
 Everything a command does is left to the CLI: signing in, creating or registering a module, running and previewing it, releasing a version, moving an app, deploying a website. The skill holds a short task-to-command map (one line per task, the command name only) so the agent knows which command to ask `--help` about, and it tells the agent to read the CLI's own error text and hints.
 
-## Safety: the skill never deploys without asking
+## Safety: the skill never deploys; you do
 
-- Before `module deploy`, `module move`, `module rename`, `module redeploy`, `apps web deploy`, uninstalling a module or deleting data, the skill shows you the exact command, says what it changes and waits for your explicit yes. A "go ahead" given before the command was shown does not count. The same holds for anything else that writes to your account, goes online or cannot be undone.
-- It never adds `-y` or `--yes` to those commands and never passes `--allow-downgrade` on its own. If the CLI stops at a prompt, it gives you the command to run in your own terminal.
+- `module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live. The skill never runs these four, for any reason, and a "yes" in chat does not change that: it writes the exact command, says what it changes, and hands it to you to run in your own terminal. This is the owner's rule for now (the module design and implement workflow is not stable yet).
+- Before `module rename`, uninstalling a module or deleting data, the skill shows you the exact command, says what it changes and waits for your explicit yes. A "go ahead" given before the command was shown does not count. The same holds for anything else that writes to your account, goes online or cannot be undone.
+- It never adds `-y` or `--yes` to those commands and never passes `--allow-downgrade` on its own.
+- Honest limit: if you are already signed in to the CLI on this same machine, the agent could technically type a hand-off command itself. The only thing stopping that is this rule, not a technical barrier.
 - A released version is recorded as immutable and cannot be deleted, so a mistake is fixed with a higher version.
 - It never reads or prints your sign-in file, `.env` or `.secret/` files, never puts a token on a command line and never runs `login` for you. The skill pre-approves no commands, so your agent's own permission prompts still appear.
 
@@ -103,10 +105,12 @@ Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用
 
 凡是由命令完成的事都交給 CLI：登入、建立或註冊模組、在本機執行與預覽、發行版本、移動應用程式、部署網站。技能內有一張簡短的「任務對應命令」表（一個任務一行，只寫命令名稱），讓代理知道該對哪個命令詢問 `--help`，並要求代理閱讀 CLI 自己的錯誤訊息與提示。
 
-### 安全：技能絕不會在未詢問你的情況下部署
+### 安全：技能絕不會部署；由你自己執行
 
-- 在執行 `module deploy`、`module move`、`module rename`、`module redeploy`、`apps web deploy`、解除安裝模組或刪除資料之前，技能會把確切的命令呈現給你、說明它會改變什麼，並等待你明確地說「好」。在命令呈現之前就說的「直接做吧」不算數。任何其他會寫入你的帳號、讓內容上線或無法復原的操作也一樣。
-- 這些命令絕不會加上 `-y` 或 `--yes`，也不會自行加上 `--allow-downgrade`。如果 CLI 停在需要確認的提示，技能會把命令交給你，在你自己的終端機執行。
+- `module deploy`、`module move`、`module redeploy` 與 `apps web deploy` 會讓模組版本或網站上線。技能絕不會執行這四個命令，不論任何理由；在聊天中說「好」也不會改變這點：它會寫出確切的命令、說明它會改變什麼，並交給你在自己的終端機執行。這是目前的業主規則（模組的設計與實作流程尚未穩定），日後可能重新檢視。
+- 在執行 `module rename`、解除安裝模組或刪除資料之前，技能會把確切的命令呈現給你、說明它會改變什麼，並等待你明確地說「好」。在命令呈現之前就說的「直接做吧」不算數。任何其他會寫入你的帳號、讓內容上線或無法復原的操作也一樣。
+- 這些命令絕不會加上 `-y` 或 `--yes`，也不會自行加上 `--allow-downgrade`。
+- 誠實面對限制：如果你已經在同一台機器上登入 CLI，代理技術上仍可以自行輸入要交接的命令。唯一的阻止方式就是這條規則，而不是技術上的限制。
 - 你發行的版本會被記錄為不可變更，也無法刪除，因此發錯時是用更高的版本修正。
 - 它不會讀取或顯示你的登入檔、`.env` 或 `.secret/` 內的檔案，不會把 token 放在命令列上，也不會替你執行 `login`。技能不會預先核准任何命令，所以你的代理本身的權限提示仍會出現。
 

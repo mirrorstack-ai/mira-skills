@@ -15,8 +15,9 @@
 # The repository ships ONE skill, mirrorstack-module (the CLI is the source of truth for commands, so there is
 # no skill per command). Plus, for that skill:
 #   - CLI first: SKILL.md tells the agent to run `mirrorstack --help` and carries a task -> command table
-#   - its "Before anything outward or irreversible" section names every deploy-like command (deploy, move,
-#     rename, redeploy, web deploy, uninstall, delete) and asks for an explicit yes
+#   - its "Before anything outward or irreversible" section names every deploy-like command: the hand-off
+#     commands (deploy, move, redeploy, web deploy) are never run by the agent, the rest (rename, uninstall,
+#     delete) still need the user's explicit yes
 #   - metadata.version equals the plugin version; tested-cli / tested-sdk equal compat.json
 # Plus: manifests parse and agree, the expected skill exists, README names it, and no retired skill name is left
 # anywhere in the repository.
@@ -331,9 +332,10 @@ def check_tier_x(path, lines, start=1):
 
 
 
-# The commands the confirm section of the skill must name, each with the word(s) that prove the name is really there.
-CONFIRM_COMMANDS = ["module deploy", "module move", "module rename", "module redeploy", "apps web deploy",
-                    "uninstall", "deleting"]
+# Deploy-like commands the skill must hand to the user and never run itself (owner's rule OD-1).
+HANDOFF_COMMANDS = ["module deploy", "module move", "module redeploy", "apps web deploy"]
+# The other outward commands: the confirm section must still name them, with an explicit yes.
+CONFIRM_COMMANDS = ["module rename", "uninstall", "deleting"]
 
 
 def section(lines, heading_re):
@@ -370,14 +372,17 @@ def check_cli_first(skill_md, body, first):
         error(skill_md, "SKILL.md must carry a task -> command table (a header row with a 'Command' column): one line per task, command name only")
     gate = section(body, r"outward|irreversible")
     if not gate:
-        error(skill_md, "SKILL.md needs a '## Before anything outward or irreversible' section that lists the commands needing the user's explicit yes")
+        error(skill_md, "SKILL.md needs a '## Before anything outward or irreversible' section that lists the hand-off and the confirm-with-yes commands")
     else:
         gtext = "\n".join(gate)
-        for name in CONFIRM_COMMANDS:
+        for name in HANDOFF_COMMANDS + CONFIRM_COMMANDS:
             if name not in gtext:
                 error(skill_md, "the 'Before anything outward or irreversible' section must name '%s'" % name)
         if not re.search(r"explicit yes", gtext, re.I):
             error(skill_md, "the 'Before anything outward or irreversible' section must say the user gives an explicit yes")
+        if not (re.search(r"never run", gtext, re.I) and re.search(r"\bhand\b", gtext, re.I)):
+            error(skill_md, "the 'Before anything outward or irreversible' section must say the agent never runs the hand-off commands (%s) and hands them to the user"
+                  % ", ".join(HANDOFF_COMMANDS))
 
 
 def check_skill(skill_dir):
