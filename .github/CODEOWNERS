@@ -1,0 +1,11 @@
+# Paths that need a review from the owner or the security team.
+/.github/              @I-am-nothing @mirrorstack-ai/security
+migration              @I-am-nothing @mirrorstack-ai/security
+migrations             @I-am-nothing @mirrorstack-ai/security
+*.sql                  @I-am-nothing @mirrorstack-ai/security
+iam/                   @I-am-nothing @mirrorstack-ai/security
+security/              @I-am-nothing @mirrorstack-ai/security
+CODEOWNERS             @I-am-nothing @mirrorstack-ai/security
+*policy*.json          @I-am-nothing @mirrorstack-ai/security
+**/internal/auth/      @I-am-nothing @mirrorstack-ai/security
+**/internal/*/auth/    @I-am-nothing @mirrorstack-ai/security
