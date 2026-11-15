@@ -340,6 +340,9 @@ HANDOFF_OK = re.compile(r"\bhand(?:s|ed)?\s+(?:it|them|that|this|the|over|off)\b
                         r"\buser\s+runs\b|\b(?:you|they)\s+run\b|\bthemselves\b|\btheir\s+own\s+terminal\b|"
                         r"\bnot\s+(?:run\s+)?by\s+the\s+agent\b", re.I)
 AGENT_RUN = re.compile(r"\b(?:run|execute|invoke)\s+(?:the\s+|a\s+)?(?:`[^`]*)?" + HANDOFF_CMD.pattern, re.I)
+# In a task table row the loose words above are not enough: every hand-off command in the row is followed by the exact
+# marker, so a reader (or this check) sees at a glance that the user runs it.
+TABLE_MARK = re.compile(r"[^`|]*`?\s*\((?:user runs|hand off)\)", re.I)
 AGENT_RUN_NEG = re.compile(r"(?:never|not|n't|user|themselves|they|their|you)\W+(?:\w+\W+){0,2}$", re.I)
 
 
@@ -368,7 +371,12 @@ def check_handoff(path, lines, start=1):
             pending = False if line.strip() else pending
         if exempt or not HANDOFF_CMD.search(line):
             continue
-        if not HANDOFF_OK.search(line):
+        if line.lstrip().startswith("|"):
+            for m in HANDOFF_CMD.finditer(line):
+                if not TABLE_MARK.match(line, m.end()):
+                    error(path, "table row names a hand-off command ('%s') without the marker '(user runs)' right after it: "
+                                "the agent never runs it, the user does" % m.group(0), n)
+        elif not HANDOFF_OK.search(line):
             error(path, "names a hand-off command (module deploy / move / redeploy, apps web deploy) without saying the user runs it "
                         "and the agent never does: add 'the user runs it, never the agent' to the line, or '(user runs)' to a table row, "
                         "or mark a 'do not run' example with <!-- never-run -->", n)

@@ -37,6 +37,8 @@ fresh; printf '\nNever run it yourself, hand it over. Next run `%s` now.\n' "$R"
 fresh; printf '\nStep 3: run `mirrorstack %s`.\n' "$D" >> "$(ref)"; expect fail "agent step in a reference file"
 fresh; printf '\n```sh\nmirrorstack %s\n```\n' "$D" >> "$(skill)"; expect fail "unmarked code block"
 fresh; printf '\n| Ship it | `%s` |\n' "$D" >> "$(skill)"; expect fail "table row without the (user runs) marker"
+fresh; printf '\n| Ship it | `%s` the user runs |\n' "$D" >> "$(skill)"; expect fail "table row with loose words but not the (user runs) marker"
+fresh; printf '\n| Ship it | `%s` (user runs) |\n' "$D" >> "$(skill)"; expect pass "table row with the (user runs) marker"
 fresh; printf '\n<!-- never-run -->\n```sh\nmirrorstack %s\n```\n' "$D" >> "$(skill)"; expect pass "a marked do-not-run block"
 fresh; printf '\nThe user runs `%s` in their own terminal; never run it yourself.\n' "$D" >> "$(skill)"; expect pass "a hand-off line"
 

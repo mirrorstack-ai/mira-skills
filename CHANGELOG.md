@@ -17,6 +17,8 @@ All notable changes to the skill are listed here. The plugin version lives only 
 - The hand-off is enforced: the validator fails any line in `SKILL.md` or a reference that names one of the four
   commands without saying the user runs it, and any line that tells the agent to run one;
   `scripts/test-validate-skills.sh` proves it on crafted bad skills (run in CI).
+- In a table row, each hand-off command must be followed by the exact marker `(user runs)` (or `(hand off)`);
+  loose words are not enough there. The task-to-command table in `SKILL.md` carries it on every such row.
 - Checks: `scripts/validate-skills.sh`, `scripts/check-links.sh`, `scripts/check-internal.sh` and
   `scripts/check-cli-refs.sh` (every command name, flag and `ms.` symbol exists in the public CLI and SDK,
   and the skill carries no flag table copied from `--help`).
