@@ -27,9 +27,9 @@ A MirrorStack module is plain Go on `github.com/mirrorstack-ai/app-module-sdk`: 
 | Register a module that has no ID, rename a slug | `module register`, `module rename` |
 | See what the modules in a workspace declare | `module capabilities` |
 | Run or preview locally | `dev`, `preview` (see Known limits) |
-| Record and ship a version | `module deploy` |
-| Move an app to another version | `module move` |
-| Create an app, ship its website, install module clients | `apps create`, `apps web deploy`, `apps client install` |
+| Record and ship a version | `module deploy` (user runs) |
+| Move an app to another version | `module move` (user runs) |
+| Create an app, ship its website, install module clients | `apps create`, `apps web deploy` (user runs), `apps client install` |
 | Install, uninstall or delete a module; username; Developer mode | console only, no CLI command |
 
 ## Starting a new module
@@ -69,17 +69,20 @@ The CLI creates it: ask the user for the display name and the slug (do not inven
 
 ## Before anything outward or irreversible
 
-Show the exact command, say what it changes, and wait for the user to confirm it with an explicit yes. A yes given before you showed the command does not count. This covers `module init`, `module register` and `apps create` (write to the account), `module deploy` (records a permanent version), `module move`, `module rename`, `module redeploy` (an operator verb: do not suggest it, run it only if the user names it), `apps web deploy` (puts a website online), `dev --tunnel` and `dev --share` (send real app traffic to this machine, publish a bundle), uninstalling a module, deleting a module or data, wiping a local database volume, and running SQL against a database you were not given.
+`module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live. The agent never runs these four commands, for any reason: it writes the exact command, says what it changes, and hands it to the user to run in their own terminal. A "yes" in chat does not change this — it is not a confirmation gate, it is a hand-off. This is the owner's rule for now (the module design and implement workflow is not stable yet) and may be revisited once it is.
 
-- Never add `-y` or `--yes` to a deploy, move, rename or register, and never `--allow-downgrade` on your own. A final-version `module deploy` asks nothing itself, so the user's yes is the only gate. If the CLI stops at a prompt (an agent shell has no terminal), give the user the exact command to run in their own terminal instead of adding `-y`.
-- A move to an older version destroys rows with no undo: the CLI says so in its own warning, so relay that text, offer a higher version first, and run it only after the user restates that the rows will be lost.
+The other commands that write to the account or go outward — `module init`, `module register` and `apps create` (write to the account), `module rename`, `dev --tunnel` and `dev --share` (send real app traffic to this machine, publish a bundle), uninstalling a module, deleting a module or data, wiping a local database volume, and running SQL against a database you were not given — keep the older rule: show the exact command, say what it changes, and wait for the user to confirm it with an explicit yes. A yes given before you showed the command does not count.
+
+- Never add `-y` or `--yes` to a deploy, move, rename or register, and never `--allow-downgrade` on your own. The CLI stopping at a prompt is never a reason to add `-y`: for the four hand-off commands above the user runs it themselves in their own terminal; for the others, wait for the explicit yes.
+- A move to an older version destroys rows with no undo: the CLI says so in its own warning, so relay that text to the user before you hand over the `module move` command.
 - A slug that was renamed in code is fixed with `module rename`, never `module register` (register mints a new module ID and orphans the installs).
 - A recorded version is immutable: a fix is a higher `Versions` key, never another deploy of the same version.
 - Never run `login` yourself (a person has to sign in on a web page). Uninstall, delete and Developer mode are console actions for the user.
+- Honest limit: if the user is already signed in to the CLI on this same machine, the agent could technically type a hand-off command itself. The only thing stopping that is this rule, not a technical barrier — do not look for or suggest a way around it.
 
 ## Known limits (say them plainly)
 
-- A fresh `module init` pins app-module-sdk v0.4.6 and writes no `go.sum`. Before `module deploy`, offer to run `go get github.com/mirrorstack-ai/app-module-sdk@v0.4.20` and `go mod tidy` (ask first: it edits `go.mod`), then `go build ./... && go vet ./...` and show the `go.mod` diff. Older than v0.4.12 is expected to fail at release (`references/errors.md`, "release probe timed out"), and v0.4.14 is the release a module must adopt for the current platform. `go list -m -versions github.com/mirrorstack-ai/app-module-sdk` lists newer tags; use one only if the user asks. If the newest `Versions` key was already deployed, the upgrade changes the source under a recorded version: add a higher key instead (`references/migrations.md` section 1, step 5).
+- A fresh `module init` pins app-module-sdk v0.4.6 and writes no `go.sum`. Before the user runs `module deploy` (never the agent), offer to run `go get github.com/mirrorstack-ai/app-module-sdk@v0.4.20` and `go mod tidy` (ask first: it edits `go.mod`), then `go build ./... && go vet ./...` and show the `go.mod` diff. Older than v0.4.12 is expected to fail at release (`references/errors.md`, "release probe timed out"), and v0.4.14 is the release a module must adopt for the current platform. `go list -m -versions github.com/mirrorstack-ai/app-module-sdk` lists newer tags; use one only if the user asks. If the newest `Versions` key was already deployed, the upgrade changes the source under a recorded version: add a higher key instead (`references/migrations.md` section 1, step 5).
 - `dev` needs a `go.work` and a Docker Compose workspace that the CLI does not write yet, and `module init` creates neither. Until it does, the first run is `go run .` (`references/sdk-api.md` section 16). Do not invent a Compose file or a runner.
 - Layout: keep the module in a subfolder of a Git repository (deploy refuses a module at the repo root) and give workspace commands a `go.work` plus the module's ID line in the `.env` beside it (`references/sdk-patterns.md` section 1).
 - Releasing needs the user's own interactive sign-in; a module cannot be released from CI. Public publishing is switched off, so a deployed version is private and installed in no app. <!-- cli-absent --> There is no `mirrorstack module install` command, no `publish` command, and no way to delete a recorded version.
@@ -90,4 +93,4 @@ Show the exact command, say what it changes, and wait for the user to confirm it
 - A change renames or removes a permission or `Versions` key a released version has, or drops, truncates or retypes data.
 - You do not know whether the newest `Versions` key was already deployed (no read-only CLI command lists recorded versions).
 - The pinned SDK lacks a symbol and an upgrade would edit `go.mod`, or the SDK docs and its source disagree.
-- A command from the confirm list above is the next step.
+- A command from the section above is the next step: never run `module deploy`, `module move`, `module redeploy` or `apps web deploy` yourself, hand it over and stop; show the command and wait for an explicit yes for the others.

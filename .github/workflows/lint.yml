@@ -29,6 +29,9 @@ jobs:
       - name: Skills and manifests are valid
         run: bash scripts/validate-skills.sh
 
+      - name: The validator rejects a skill that tells the agent to deploy
+        run: bash scripts/test-validate-skills.sh
+
       - name: Relative links resolve
         run: bash scripts/check-links.sh
 

@@ -16,7 +16,7 @@ Look the message up before you reason about it: search one distinctive phrase, c
 
 Only errors whose fix is a change to the module's code or config are here. The CLI already explains the rest in its own message (sign-in, username, slug rules, changelog headings, move and downgrade refusals, tunnel and console switches): run the command again, read its text and its hint, and use `mirrorstack <command> --help`. If nothing matches, show the full message to the user, say it is not indexed, and do not guess a fix.
 
-Commands that change the account or an app are gated (SKILL.md): show the exact command and wait for a yes. Two hard rules apply to every entry below. A slug that was renamed in code is fixed with `module rename`, never `module register` (register mints a new module ID and orphans the installs). A version that is already recorded is fixed with a higher `Versions` key, never another deploy of the same version.
+Commands that change the account or an app are never run by the agent on its own (SKILL.md): a deploy-like command (`module deploy`, `module move`, `module redeploy`, `apps web deploy`) is handed to the user to run themselves, the rest need the user's explicit yes. Two hard rules apply to every entry below. A slug that was renamed in code is fixed with `module rename`, never `module register` (register mints a new module ID and orphans the installs). A version that is already recorded is fixed with a higher `Versions` key, never another deploy of the same version.
 
 ## 1. Workspace and identity files
 
@@ -146,7 +146,7 @@ Error bodies are `{"error": "<text>"}`, plus `"code"` when the SDK sets one. On 
 
 ## 5. Release errors that need a code change
 
-Release is `module deploy` (gated, SKILL.md). Many messages start with `release candidate: `; search for the part after it. The CLI explains most of its own messages (missing CHANGELOG section, bad version key, `-dev` key, oversized README, lockfile and web build problems, upload codes): follow its text.
+Release is `module deploy`, which the user runs themselves (never the agent, SKILL.md). Many messages start with `release candidate: `; search for the part after it. The CLI explains most of its own messages (missing CHANGELOG section, bad version key, `-dev` key, oversized README, lockfile and web build problems, upload codes): follow its text.
 
 ### release probe timed out (usually an old SDK pin)
 - Text: ``release candidate: `go run -trimpath -buildvcs=false .` exceeded its 180s timeout``
@@ -155,7 +155,7 @@ Release is `module deploy` (gated, SKILL.md). Many messages start with `release 
   1. `go list -m github.com/mirrorstack-ai/app-module-sdk` shows the pin. Older than v0.4.12: continue. Newer: look for code that blocks or waits for input before `ms.Start()` instead.
   2. With the user's OK (it edits `go.mod`), run `go get github.com/mirrorstack-ai/app-module-sdk@v0.4.20` and `go mod tidy` in the module folder. This also writes the missing `go.sum`.
   3. `go build ./... && go vet ./...`. The one source-breaking change found after v0.4.6 is a three-argument `PresignPut` (`sdk-api.md` section 15); a removed or renamed symbol is in section 17.
-  4. Show the `go.mod` diff and leave `go.mod` and `go.sum` for the user to commit. The user runs `module deploy` again (gated, SKILL.md).
+  4. Show the `go.mod` diff and leave `go.mod` and `go.sum` for the user to commit. The user runs `module deploy` again themselves (never the agent, SKILL.md).
   5. If the newest `Versions` key was already recorded, that deploy is refused as immutable (below): add a higher key first.
 
 ### manifest probe failed

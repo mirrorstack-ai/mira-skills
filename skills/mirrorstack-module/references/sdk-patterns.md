@@ -49,7 +49,7 @@ Workspace. One Git repository, one subfolder per module, `go.work` and `.env` at
 
 | File | Where | Who reads it |
 |---|---|---|
-| `<slug>/.env` | module folder, written by `module init` | The source of the ID line. `module deploy` finds the module by its slug on the platform and does not read it. |
+| `<slug>/.env` | module folder, written by `module init` | The source of the ID line. `module deploy` (the user runs it) finds the module by its slug on the platform and does not read it. |
 | `.env` | repository root, beside `go.work` | `dev`, `module register` and `module rename` read `MS_MODULE_ID_<KEY>` here. `<KEY>` is the slug in capitals with `-` turned into `_`. |
 | `go.work` | repository root | `go work init ./<slug>` (or `go work use ./<slug>` when one exists). Keep the entry `./<slug>`: a `go.work` inside the module folder with `use .` is rejected under a tunnel with `release session: module path must stay inside the workspace`. |
 | `.secret/` | repository root, created by `dev` | Tokens and secrets. Never read, print or commit it. |
