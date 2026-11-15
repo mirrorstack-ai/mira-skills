@@ -14,6 +14,9 @@ All notable changes to the skill are listed here. The plugin version lives only 
   it (owner's rule, revisit when the module design and implement workflow is stable). Anything else outward
   or irreversible (rename, uninstall, deleting data) is shown as the exact command and runs only after the
   user's explicit yes.
+- The hand-off is enforced: the validator fails any line in `SKILL.md` or a reference that names one of the four
+  commands without saying the user runs it, and any line that tells the agent to run one;
+  `scripts/test-validate-skills.sh` proves it on crafted bad skills (run in CI).
 - Checks: `scripts/validate-skills.sh`, `scripts/check-links.sh`, `scripts/check-internal.sh` and
   `scripts/check-cli-refs.sh` (every command name, flag and `ms.` symbol exists in the public CLI and SDK,
   and the skill carries no flag table copied from `--help`).

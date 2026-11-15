@@ -67,7 +67,7 @@ Versions: map[string]system.MigrationVersions{
 },
 ```
 
-You add `sql/app/0002_add_notes.up.sql` and its `.down.sql` before the first release. The key is not deployed, so raise it in place: `"v0.1.0-dev": {App: "0002"},`. A `-dev` key is not released as it is: the interactive `module deploy` offers to rename it itself, so leave that to its prompt unless the user asks you to pick the number. The starter's changelog already has the matching `## 0.1.0` section.
+You add `sql/app/0002_add_notes.up.sql` and its `.down.sql` before the first release. The key is not deployed, so raise it in place: `"v0.1.0-dev": {App: "0002"},`. A `-dev` key is not released as it is: the interactive `module deploy` (the user runs it, never the agent) offers to rename it itself, so leave that to its prompt unless the user asks you to pick the number. The starter's changelog already has the matching `## 0.1.0` section.
 
 Second release adds a table. `v0.1.0` is deployed and stays exactly as it is:
 

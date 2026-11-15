@@ -27,9 +27,9 @@ A MirrorStack module is plain Go on `github.com/mirrorstack-ai/app-module-sdk`: 
 | Register a module that has no ID, rename a slug | `module register`, `module rename` |
 | See what the modules in a workspace declare | `module capabilities` |
 | Run or preview locally | `dev`, `preview` (see Known limits) |
-| Record and ship a version | `module deploy` |
-| Move an app to another version | `module move` |
-| Create an app, ship its website, install module clients | `apps create`, `apps web deploy`, `apps client install` |
+| Record and ship a version | `module deploy` (user runs) |
+| Move an app to another version | `module move` (user runs) |
+| Create an app, ship its website, install module clients | `apps create`, `apps web deploy` (user runs), `apps client install` |
 | Install, uninstall or delete a module; username; Developer mode | console only, no CLI command |
 
 ## Starting a new module
@@ -82,7 +82,7 @@ The other commands that write to the account or go outward — `module init`, `m
 
 ## Known limits (say them plainly)
 
-- A fresh `module init` pins app-module-sdk v0.4.6 and writes no `go.sum`. Before `module deploy`, offer to run `go get github.com/mirrorstack-ai/app-module-sdk@v0.4.20` and `go mod tidy` (ask first: it edits `go.mod`), then `go build ./... && go vet ./...` and show the `go.mod` diff. Older than v0.4.12 is expected to fail at release (`references/errors.md`, "release probe timed out"), and v0.4.14 is the release a module must adopt for the current platform. `go list -m -versions github.com/mirrorstack-ai/app-module-sdk` lists newer tags; use one only if the user asks. If the newest `Versions` key was already deployed, the upgrade changes the source under a recorded version: add a higher key instead (`references/migrations.md` section 1, step 5).
+- A fresh `module init` pins app-module-sdk v0.4.6 and writes no `go.sum`. Before the user runs `module deploy` (never the agent), offer to run `go get github.com/mirrorstack-ai/app-module-sdk@v0.4.20` and `go mod tidy` (ask first: it edits `go.mod`), then `go build ./... && go vet ./...` and show the `go.mod` diff. Older than v0.4.12 is expected to fail at release (`references/errors.md`, "release probe timed out"), and v0.4.14 is the release a module must adopt for the current platform. `go list -m -versions github.com/mirrorstack-ai/app-module-sdk` lists newer tags; use one only if the user asks. If the newest `Versions` key was already deployed, the upgrade changes the source under a recorded version: add a higher key instead (`references/migrations.md` section 1, step 5).
 - `dev` needs a `go.work` and a Docker Compose workspace that the CLI does not write yet, and `module init` creates neither. Until it does, the first run is `go run .` (`references/sdk-api.md` section 16). Do not invent a Compose file or a runner.
 - Layout: keep the module in a subfolder of a Git repository (deploy refuses a module at the repo root) and give workspace commands a `go.work` plus the module's ID line in the `.env` beside it (`references/sdk-patterns.md` section 1).
 - Releasing needs the user's own interactive sign-in; a module cannot be released from CI. Public publishing is switched off, so a deployed version is private and installed in no app. <!-- cli-absent --> There is no `mirrorstack module install` command, no `publish` command, and no way to delete a recorded version.

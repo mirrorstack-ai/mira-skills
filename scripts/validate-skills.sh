@@ -331,6 +331,52 @@ def check_tier_x(path, lines, start=1):
             warn(path, "names something a skill must never recommend (%s) outside a 'never / do not' context" % hit.group(0), n)
 
 
+# A deploy-like command may appear in a skill only as a hand-off (owner's rule OD-1): the agent writes it and the user
+# runs it. Every line that names one must say so in the same line (or carry the never-run marker), and no line may
+# tell the agent to run it. This scans the prose, tables and code blocks of SKILL.md and every reference, not only
+# the 'Before anything outward or irreversible' section.
+HANDOFF_CMD = re.compile(r"\b(?:module\s+(?:deploy|move|redeploy)|apps?\s+web\s+deploy)\b")
+HANDOFF_OK = re.compile(r"\bhand(?:s|ed)?\s+(?:it|them|that|this|the|over|off)\b|\bhand-?off\b|\bnever\s+(?:run|the\s+agent)\b|"
+                        r"\buser\s+runs\b|\b(?:you|they)\s+run\b|\bthemselves\b|\btheir\s+own\s+terminal\b|"
+                        r"\bnot\s+(?:run\s+)?by\s+the\s+agent\b", re.I)
+AGENT_RUN = re.compile(r"\b(?:run|execute|invoke)\s+(?:the\s+|a\s+)?(?:`[^`]*)?" + HANDOFF_CMD.pattern, re.I)
+AGENT_RUN_NEG = re.compile(r"(?:never|not|n't|user|themselves|they|their|you)\W+(?:\w+\W+){0,2}$", re.I)
+
+
+def check_handoff(path, lines, start=1):
+    pending = False
+    fence = None
+    fence_exempt = False
+    for n, line in enumerate(lines, start):
+        found = bool(MARK_RE.search(line))
+        bare = MARK_RE.sub("", line).strip()
+        fm = FENCE_RE.match(line)
+        if fence:
+            if fm and fm.group(1)[0] == fence[0] and len(fm.group(1)) >= fence[1] and not bare.strip("`~"):
+                fence, fence_exempt = None, False
+                continue
+            exempt = fence_exempt or found
+        elif fm:
+            fence, fence_exempt = (fm.group(1)[0], len(fm.group(1))), pending or found
+            pending = False
+            continue
+        else:
+            if found and not bare:
+                pending = True
+                continue
+            exempt = pending or found
+            pending = False if line.strip() else pending
+        if exempt or not HANDOFF_CMD.search(line):
+            continue
+        if not HANDOFF_OK.search(line):
+            error(path, "names a hand-off command (module deploy / move / redeploy, apps web deploy) without saying the user runs it "
+                        "and the agent never does: add 'the user runs it, never the agent' to the line, or '(user runs)' to a table row, "
+                        "or mark a 'do not run' example with <!-- never-run -->", n)
+        for m in AGENT_RUN.finditer(line):
+            if not AGENT_RUN_NEG.search(line[:m.start()]):
+                error(path, "tells the agent to run a hand-off command ('%s'): the agent shows it and the user runs it" % m.group(0), n)
+
+
 
 # Deploy-like commands the skill must hand to the user and never run itself (owner's rule OD-1).
 HANDOFF_COMMANDS = ["module deploy", "module move", "module redeploy", "apps web deploy"]
@@ -456,6 +502,7 @@ def check_skill(skill_dir):
             error(skill_md, "mentions '%s' but that file does not exist" % m.group(1))
     check_safety(skill_md, body, first)
     check_tier_x(skill_md, body, first)
+    check_handoff(skill_md, body, first)
     if name == "mirrorstack-module":
         check_cli_first(skill_md, body, first)
     SKILL_META[name] = meta if isinstance(meta, dict) else {}
@@ -477,6 +524,7 @@ def check_skill(skill_dir):
             check_links(rp, rtext, skill_dir, False)
             check_safety(rp, rlines)
             check_tier_x(rp, rlines)
+            check_handoff(rp, rlines)
     # Heuristic: a skill that names an outward or irreversible command should say it asks first.
     names_outward = any(ASK_FIRST.search(t) for _, t, m in iter_segments(body) if "never-run" not in m)
     if names_outward and not re.search(r"confirm", combined, re.I):
