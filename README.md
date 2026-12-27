@@ -64,7 +64,7 @@ The numbers live in [compat.json](compat.json). A check runs on every pull reque
 
 ## The developer guide
 
-The skill is the short procedure for an agent. The full explanation is the MirrorStack developer guide, in English and 繁體中文, kept in the [mirrorstack-docs](https://github.com/mirrorstack-ai/mirrorstack-docs) repository: [start here](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/README.md), [module structure](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/concepts/module-structure.md), [create a module](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/guides/create-module.md), [deploy a version](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/guides/deploy.md), [CLI reference](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/reference/cli.md) and [troubleshooting](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/troubleshooting.md).
+The skill is the short procedure for an agent. The full developer guide is being rewritten and is not public yet.
 
 Console: [account.mirrorstack.ai](https://account.mirrorstack.ai) (sign in, username, Developer mode) and [apps.mirrorstack.ai](https://apps.mirrorstack.ai) (your modules and your apps).
 
@@ -138,7 +138,7 @@ Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用
 
 ### 開發者指南
 
-技能是給代理的簡短操作程序；完整的說明在 MirrorStack 開發者指南，提供英文與繁體中文，放在 [mirrorstack-docs](https://github.com/mirrorstack-ai/mirrorstack-docs) 儲存庫：[從這裡開始](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/README.md)、[模組結構](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/concepts/module-structure.md)、[建立模組](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/guides/create-module.md)、[部署版本](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/guides/deploy.md)、[CLI 參考](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/reference/cli.md)與[疑難排解](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/troubleshooting.md)。
+技能是給代理的簡短操作程序；完整的開發者指南正在重寫，目前尚未公開。
 
 主控台：[account.mirrorstack.ai](https://account.mirrorstack.ai)（登入、使用者名稱、開發者模式）與 [apps.mirrorstack.ai](https://apps.mirrorstack.ai)（你的模組與你的應用程式）。
 
