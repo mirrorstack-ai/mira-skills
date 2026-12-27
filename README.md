@@ -8,21 +8,24 @@ An agent skill that helps an AI coding agent write [MirrorStack](https://mirrors
 
 The skill follows the open [Agent Skills](https://agentskills.io) format (`skills/<name>/SKILL.md`), so one copy works in Claude Code, Gemini CLI, Codex, Cursor and other agents that read skills.
 
+> [!WARNING]
+> **Breaking change ahead.** MirrorStack v2 is planned for the end of June 2027 and changes how modules are written. This skill and the modules you write with it today will need changes then. Until v2 is out, use the skill as it is. [Why v2 of the SDK is a breaking change](https://mirrorstack.ai/blog/why-v2-breaks-things)
+
 Status: early (version 0.1.0). It needs the `mirrorstack` CLI (install steps are in the [CLI's README](https://github.com/mirrorstack-ai/mirrorstack-cli)) and Go 1.26 or newer.
 
 ## Install
 
 | Agent | Install |
 |---|---|
-| Claude Code | `/plugin marketplace add mirrorstack-ai/mirrorstack-skills`, then `/plugin install mirrorstack@mirrorstack-skills`. From a shell: `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills` and `claude plugin install mirrorstack@mirrorstack-skills` |
-| Claude Code, whole team | In the module repository run `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills --scope project` and commit the `.claude/settings.json` it writes. Each teammate then runs `claude plugin install mirrorstack@mirrorstack-skills --scope project` once |
-| Any agent that reads skills | `npx skills add mirrorstack-ai/mirrorstack-skills` (add `-a <agent>` to pick an agent). This is a third-party tool that sends anonymous telemetry unless you set `DISABLE_TELEMETRY=1` |
-| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mirrorstack-skills.git --consent` |
+| Claude Code | `/plugin marketplace add mirrorstack-ai/mira-skills`, then `/plugin install mirrorstack@mira-skills`. From a shell: `claude plugin marketplace add mirrorstack-ai/mira-skills` and `claude plugin install mirrorstack@mira-skills` |
+| Claude Code, whole team | In the module repository run `claude plugin marketplace add mirrorstack-ai/mira-skills --scope project` and commit the `.claude/settings.json` it writes. Each teammate then runs `claude plugin install mirrorstack@mira-skills --scope project` once |
+| Any agent that reads skills | `npx skills add mirrorstack-ai/mira-skills` (add `-a <agent>` to pick an agent). This is a third-party tool that sends anonymous telemetry unless you set `DISABLE_TELEMETRY=1` |
+| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mira-skills.git --consent` |
 | Manual | Copy the folder `skills/mirrorstack-module` into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex, Cursor, Gemini CLI) |
 
 Plugin packages for Codex and Cursor are planned and not available yet; use `npx skills` or the manual copy for them.
 
-The skill starts by itself when you work on a module. In Claude Code you can also run it as `/mirrorstack:mirrorstack-module`. Claude Code does not update third-party catalogs unless you turn auto-update on; to update by hand run `/plugin marketplace update mirrorstack-skills`.
+The skill starts by itself when you work on a module. In Claude Code you can also run it as `/mirrorstack:mirrorstack-module`. Claude Code does not update third-party catalogs unless you turn auto-update on; to update by hand run `/plugin marketplace update mira-skills`.
 
 ## The skill: `mirrorstack-module`
 
@@ -36,7 +39,7 @@ Everything a command does is left to the CLI: signing in, creating or registerin
 
 ## Safety: the skill never deploys; you do
 
-- `module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live. The skill never runs these four, for any reason, and a "yes" in chat does not change that: it writes the exact command, says what it changes, and hands it to you to run in your own terminal. This is the owner's rule for now (the module design and implement workflow is not stable yet).
+- `module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live. The skill never runs these four, for any reason, and a "yes" in chat does not change that: it writes the exact command, says what it changes, and hands it to you to run in your own terminal.
 - Before `module rename`, uninstalling a module or deleting data, the skill shows you the exact command, says what it changes and waits for your explicit yes. A "go ahead" given before the command was shown does not count. The same holds for anything else that writes to your account, goes online or cannot be undone.
 - It never adds `-y` or `--yes` to those commands and never passes `--allow-downgrade` on its own.
 - Honest limit: if you are already signed in to the CLI on this same machine, the agent could technically type a hand-off command itself. The only thing stopping that is this rule, not a technical barrier.
@@ -61,13 +64,13 @@ The numbers live in [compat.json](compat.json). A check runs on every pull reque
 
 ## The developer guide
 
-The skill is the short procedure for an agent. The full explanation is the MirrorStack developer guide, in English and 繁體中文, kept in the [mirrorstack-docs](https://github.com/mirrorstack-ai/mirrorstack-docs) repository: [start here](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/README.md), [module structure](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/concepts/module-structure.md), [create a module](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/guides/create-module.md), [deploy a version](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/guides/deploy.md), [CLI reference](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/reference/cli.md) and [troubleshooting](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/en/troubleshooting.md).
+The skill is the short procedure for an agent. The full developer guide is being rewritten and is not public yet.
 
 Console: [account.mirrorstack.ai](https://account.mirrorstack.ai) (sign in, username, Developer mode) and [apps.mirrorstack.ai](https://apps.mirrorstack.ai) (your modules and your apps).
 
 ## License
 
-License: to be announced.
+[Apache License 2.0](LICENSE).
 
 ## 繁體中文
 
@@ -79,21 +82,24 @@ License: to be announced.
 
 技能採用開放的 [Agent Skills](https://agentskills.io) 格式（`skills/<name>/SKILL.md`），因此同一份內容可用於 Claude Code、Gemini CLI、Codex、Cursor，以及其他會讀取技能的代理。
 
+> [!WARNING]
+> **之後會有不相容的改版。** MirrorStack v2 預計 2027 年 6 月底前推出，模組的寫法會改變。這個技能，還有你現在用它寫的模組，到時候都要跟著改。v2 推出以前，照現在的方式使用就好。[為什麼 SDK 到 v2 要大改](https://mirrorstack.ai/zh-tw/blog/why-v2-breaks-things)
+
 狀態：早期版本（0.1.0）。需要安裝 `mirrorstack` CLI（安裝步驟在 [CLI 的 README](https://github.com/mirrorstack-ai/mirrorstack-cli)）與 Go 1.26 或更新版本。
 
 ### 安裝
 
 | 代理 | 安裝方式 |
 |---|---|
-| Claude Code | `/plugin marketplace add mirrorstack-ai/mirrorstack-skills`，再執行 `/plugin install mirrorstack@mirrorstack-skills`。在終端機中則使用 `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills` 與 `claude plugin install mirrorstack@mirrorstack-skills` |
-| Claude Code，整個團隊 | 在模組的儲存庫中執行 `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills --scope project`，並提交它寫入的 `.claude/settings.json`。之後每位團隊成員各自執行一次 `claude plugin install mirrorstack@mirrorstack-skills --scope project` |
-| 任何會讀取技能的代理 | `npx skills add mirrorstack-ai/mirrorstack-skills`（用 `-a <agent>` 指定代理）。這是第三方工具，除非設定 `DISABLE_TELEMETRY=1`，否則會傳送匿名遙測資料 |
-| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mirrorstack-skills.git --consent` |
+| Claude Code | `/plugin marketplace add mirrorstack-ai/mira-skills`，再執行 `/plugin install mirrorstack@mira-skills`。在終端機中則使用 `claude plugin marketplace add mirrorstack-ai/mira-skills` 與 `claude plugin install mirrorstack@mira-skills` |
+| Claude Code，整個團隊 | 在模組的儲存庫中執行 `claude plugin marketplace add mirrorstack-ai/mira-skills --scope project`，並提交它寫入的 `.claude/settings.json`。之後每位團隊成員各自執行一次 `claude plugin install mirrorstack@mira-skills --scope project` |
+| 任何會讀取技能的代理 | `npx skills add mirrorstack-ai/mira-skills`（用 `-a <agent>` 指定代理）。這是第三方工具，除非設定 `DISABLE_TELEMETRY=1`，否則會傳送匿名遙測資料 |
+| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mira-skills.git --consent` |
 | 手動安裝 | 將資料夾 `skills/mirrorstack-module` 複製到 `.claude/skills/`（Claude Code）或 `.agents/skills/`（Codex、Cursor、Gemini CLI） |
 
 Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用 `npx skills` 或手動複製。
 
-當你處理模組時，技能會自動啟動。在 Claude Code 中也可以用 `/mirrorstack:mirrorstack-module` 執行它。除非你開啟自動更新，否則 Claude Code 不會自動更新第三方的外掛目錄（marketplace）；要手動更新，請執行 `/plugin marketplace update mirrorstack-skills`。
+當你處理模組時，技能會自動啟動。在 Claude Code 中也可以用 `/mirrorstack:mirrorstack-module` 執行它。除非你開啟自動更新，否則 Claude Code 不會自動更新第三方的外掛目錄（marketplace）；要手動更新，請執行 `/plugin marketplace update mira-skills`。
 
 ### 技能：`mirrorstack-module`
 
@@ -107,7 +113,7 @@ Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用
 
 ### 安全：技能絕不會部署；由你自己執行
 
-- `module deploy`、`module move`、`module redeploy` 與 `apps web deploy` 會讓模組版本或網站上線。技能絕不會執行這四個命令，不論任何理由；在聊天中說「好」也不會改變這點：它會寫出確切的命令、說明它會改變什麼，並交給你在自己的終端機執行。這是目前的業主規則（模組的設計與實作流程尚未穩定），日後可能重新檢視。
+- `module deploy`、`module move`、`module redeploy` 與 `apps web deploy` 會讓模組版本或網站上線。技能絕不會執行這四個命令，不論任何理由；在聊天中說「好」也不會改變這點：它會寫出確切的命令、說明它會改變什麼，並交給你在自己的終端機執行。
 - 在執行 `module rename`、解除安裝模組或刪除資料之前，技能會把確切的命令呈現給你、說明它會改變什麼，並等待你明確地說「好」。在命令呈現之前就說的「直接做吧」不算數。任何其他會寫入你的帳號、讓內容上線或無法復原的操作也一樣。
 - 這些命令絕不會加上 `-y` 或 `--yes`，也不會自行加上 `--allow-downgrade`。
 - 誠實面對限制：如果你已經在同一台機器上登入 CLI，代理技術上仍可以自行輸入要交接的命令。唯一的阻止方式就是這條規則，而不是技術上的限制。
@@ -132,10 +138,10 @@ Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用
 
 ### 開發者指南
 
-技能是給代理的簡短操作程序；完整的說明在 MirrorStack 開發者指南，提供英文與繁體中文，放在 [mirrorstack-docs](https://github.com/mirrorstack-ai/mirrorstack-docs) 儲存庫：[從這裡開始](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/README.md)、[模組結構](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/concepts/module-structure.md)、[建立模組](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/guides/create-module.md)、[部署版本](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/guides/deploy.md)、[CLI 參考](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/reference/cli.md)與[疑難排解](https://github.com/mirrorstack-ai/mirrorstack-docs/blob/main/zh-TW/troubleshooting.md)。
+技能是給代理的簡短操作程序；完整的開發者指南正在重寫，目前尚未公開。
 
 主控台：[account.mirrorstack.ai](https://account.mirrorstack.ai)（登入、使用者名稱、開發者模式）與 [apps.mirrorstack.ai](https://apps.mirrorstack.ai)（你的模組與你的應用程式）。
 
 ### 授權條款
 
-授權條款：待公布。
+[Apache License 2.0](LICENSE)。

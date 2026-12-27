@@ -2,7 +2,7 @@
 
 This repository holds ONE agent skill, `mirrorstack-module` (see the [README](README.md)). A skill is a short, checked procedure for an AI coding agent. It is not documentation: the explanations live in the developer guide, and the skill links to it instead of copying it.
 
-The repository has no license file yet (the license is to be announced). Keep that in mind before you contribute, and open an issue before you start a large change.
+The license is the [Apache License 2.0](LICENSE). Open an issue before you start a large change.
 
 ## The CLI-first rule
 
@@ -55,7 +55,7 @@ The plugin is markdown only. No `hooks/`, `.mcp.json`, `bin/` or scripts inside 
    ---
    ```
 
-   Quote the `description`: a plain YAML value that contains `: ` is rejected by real parsers. Quote every `metadata` value too. `metadata.version` equals the plugin version and `tested-cli` and `tested-sdk` equal `compat.json` (the check enforces it). Add a `license:` line only together with a `LICENSE` file, once the license is announced. The only extra key allowed is `disable-model-invocation`.
+   Quote the `description`: a plain YAML value that contains `: ` is rejected by real parsers. Quote every `metadata` value too. `metadata.version` equals the plugin version and `tested-cli` and `tested-sdk` equal `compat.json` (the check enforces it). A `license:` line is optional; it must match the `LICENSE` file. The only extra key allowed is `disable-model-invocation`.
 2. Body under 500 lines. Keep it a procedure: what to check, what to write, what to tell the user. Put long tables in `references/<file>.md` (a file over 100 lines starts with a `## Contents` list) and link them from `SKILL.md`. A reference file never links to another reference file.
 3. `SKILL.md` keeps three things the check requires: the pointers to `mirrorstack --help` and `mirrorstack <command> --help`, the task-to-command table (a header cell starting with "Command"), and the section "Before anything outward or irreversible" naming every command that needs the hand-off (`module deploy`, `module move`, `module redeploy`, `apps web deploy`: the user runs these, never the agent) and every command that still needs the user's explicit yes (`module rename`, uninstalling, deleting).
    Every other line that names one of those four commands (prose, table row, code block) must say the user runs it (a table row ends in "(user runs)"), or carry `<!-- never-run -->`; `scripts/validate-skills.sh` fails otherwise and `scripts/test-validate-skills.sh` tests that.
@@ -67,7 +67,7 @@ One skill is on purpose: a skill per command would copy the CLI. Adding a second
 
 - **Only real things.** Every `mirrorstack ...` command and flag, every name in the task-to-command table, and every `ms.<Symbol>` and `roles.<Symbol>` must exist in the public [CLI](https://github.com/mirrorstack-ai/mirrorstack-cli) and [SDK](https://github.com/mirrorstack-ai/app-module-sdk) sources. CI reads those sources; you do not have to remember. Write a UI label exactly as the console shows it.
 - **Say what is gone.** To say that something does not exist (for example that there is no publish command), put `<!-- cli-absent -->` on that line, or alone on the line above a code block. The check then fails the day the command appears, so the skill is updated; a bare word in a code span on that line (`` `publish` ``) must not be a top-level command or a direct subcommand of `module` or `apps`. For an SDK function that was removed or is unusable, use `<!-- sdk-absent -->`. To show a command as something NOT to run, put `<!-- never-run -->` on the line.
-- **Hand off a deploy, never run it.** `module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live: the skill writes the exact command and the user runs it in their own terminal. The agent never runs these, not even after a "yes" in chat (owner's rule, revisit when the module design and implement workflow is stable).
+- **Hand off a deploy, never run it.** `module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live: the skill writes the exact command and the user runs it in their own terminal. The agent never runs these, not even after a "yes" in chat.
 - **Ask before anything else outward or irreversible.** A command that registers or renames a module, opens a dev tunnel, shares a bundle, or deletes data must be shown to the user as the exact command, and run only after the user confirms it with an explicit yes. Never add `-y`. `allowed-tools` may pre-approve read-only commands only. Never read or print `credentials.json`, `.env` secrets or `.secret/` files.
 - **Be honest about limits.** A fresh `module init` pins an old SDK, `mirrorstack dev` needs workspace files the CLI does not write yet, and public publishing is off. Say so; never invent a workaround.
 - **Nothing internal.** This repository is public. No internal repository names, database schema names, cloud account or resource identifiers, internal hosts, runner names, ticket or task ids, or secrets. Cite only public pages and public source. `scripts/check-internal.sh` fails the build on these shapes.
