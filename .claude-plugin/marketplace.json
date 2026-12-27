@@ -1,5 +1,5 @@
 {
-  "name": "mirrorstack-skills",
+  "name": "mira-skills",
   "description": "An agent skill for writing MirrorStack modules with the Go SDK. The mirrorstack CLI does everything else.",
   "owner": { "name": "MirrorStack", "url": "https://mirrorstack.ai" },
   "plugins": [

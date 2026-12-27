@@ -2,7 +2,7 @@
 
 This repository holds ONE agent skill, `mirrorstack-module` (see the [README](README.md)). A skill is a short, checked procedure for an AI coding agent. It is not documentation: the explanations live in the developer guide, and the skill links to it instead of copying it.
 
-The repository has no license file yet (the license is to be announced). Keep that in mind before you contribute, and open an issue before you start a large change.
+The license is the [Apache License 2.0](LICENSE). Open an issue before you start a large change.
 
 ## The CLI-first rule
 

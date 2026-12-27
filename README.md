@@ -14,15 +14,15 @@ Status: early (version 0.1.0). It needs the `mirrorstack` CLI (install steps are
 
 | Agent | Install |
 |---|---|
-| Claude Code | `/plugin marketplace add mirrorstack-ai/mirrorstack-skills`, then `/plugin install mirrorstack@mirrorstack-skills`. From a shell: `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills` and `claude plugin install mirrorstack@mirrorstack-skills` |
-| Claude Code, whole team | In the module repository run `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills --scope project` and commit the `.claude/settings.json` it writes. Each teammate then runs `claude plugin install mirrorstack@mirrorstack-skills --scope project` once |
-| Any agent that reads skills | `npx skills add mirrorstack-ai/mirrorstack-skills` (add `-a <agent>` to pick an agent). This is a third-party tool that sends anonymous telemetry unless you set `DISABLE_TELEMETRY=1` |
-| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mirrorstack-skills.git --consent` |
+| Claude Code | `/plugin marketplace add mirrorstack-ai/mira-skills`, then `/plugin install mirrorstack@mira-skills`. From a shell: `claude plugin marketplace add mirrorstack-ai/mira-skills` and `claude plugin install mirrorstack@mira-skills` |
+| Claude Code, whole team | In the module repository run `claude plugin marketplace add mirrorstack-ai/mira-skills --scope project` and commit the `.claude/settings.json` it writes. Each teammate then runs `claude plugin install mirrorstack@mira-skills --scope project` once |
+| Any agent that reads skills | `npx skills add mirrorstack-ai/mira-skills` (add `-a <agent>` to pick an agent). This is a third-party tool that sends anonymous telemetry unless you set `DISABLE_TELEMETRY=1` |
+| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mira-skills.git --consent` |
 | Manual | Copy the folder `skills/mirrorstack-module` into `.claude/skills/` (Claude Code) or `.agents/skills/` (Codex, Cursor, Gemini CLI) |
 
 Plugin packages for Codex and Cursor are planned and not available yet; use `npx skills` or the manual copy for them.
 
-The skill starts by itself when you work on a module. In Claude Code you can also run it as `/mirrorstack:mirrorstack-module`. Claude Code does not update third-party catalogs unless you turn auto-update on; to update by hand run `/plugin marketplace update mirrorstack-skills`.
+The skill starts by itself when you work on a module. In Claude Code you can also run it as `/mirrorstack:mirrorstack-module`. Claude Code does not update third-party catalogs unless you turn auto-update on; to update by hand run `/plugin marketplace update mira-skills`.
 
 ## The skill: `mirrorstack-module`
 
@@ -67,7 +67,7 @@ Console: [account.mirrorstack.ai](https://account.mirrorstack.ai) (sign in, user
 
 ## License
 
-License: to be announced.
+[Apache License 2.0](LICENSE).
 
 ## 繁體中文
 
@@ -85,15 +85,15 @@ License: to be announced.
 
 | 代理 | 安裝方式 |
 |---|---|
-| Claude Code | `/plugin marketplace add mirrorstack-ai/mirrorstack-skills`，再執行 `/plugin install mirrorstack@mirrorstack-skills`。在終端機中則使用 `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills` 與 `claude plugin install mirrorstack@mirrorstack-skills` |
-| Claude Code，整個團隊 | 在模組的儲存庫中執行 `claude plugin marketplace add mirrorstack-ai/mirrorstack-skills --scope project`，並提交它寫入的 `.claude/settings.json`。之後每位團隊成員各自執行一次 `claude plugin install mirrorstack@mirrorstack-skills --scope project` |
-| 任何會讀取技能的代理 | `npx skills add mirrorstack-ai/mirrorstack-skills`（用 `-a <agent>` 指定代理）。這是第三方工具，除非設定 `DISABLE_TELEMETRY=1`，否則會傳送匿名遙測資料 |
-| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mirrorstack-skills.git --consent` |
+| Claude Code | `/plugin marketplace add mirrorstack-ai/mira-skills`，再執行 `/plugin install mirrorstack@mira-skills`。在終端機中則使用 `claude plugin marketplace add mirrorstack-ai/mira-skills` 與 `claude plugin install mirrorstack@mira-skills` |
+| Claude Code，整個團隊 | 在模組的儲存庫中執行 `claude plugin marketplace add mirrorstack-ai/mira-skills --scope project`，並提交它寫入的 `.claude/settings.json`。之後每位團隊成員各自執行一次 `claude plugin install mirrorstack@mira-skills --scope project` |
+| 任何會讀取技能的代理 | `npx skills add mirrorstack-ai/mira-skills`（用 `-a <agent>` 指定代理）。這是第三方工具，除非設定 `DISABLE_TELEMETRY=1`，否則會傳送匿名遙測資料 |
+| Gemini CLI | `gemini skills install https://github.com/mirrorstack-ai/mira-skills.git --consent` |
 | 手動安裝 | 將資料夾 `skills/mirrorstack-module` 複製到 `.claude/skills/`（Claude Code）或 `.agents/skills/`（Codex、Cursor、Gemini CLI） |
 
 Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用 `npx skills` 或手動複製。
 
-當你處理模組時，技能會自動啟動。在 Claude Code 中也可以用 `/mirrorstack:mirrorstack-module` 執行它。除非你開啟自動更新，否則 Claude Code 不會自動更新第三方的外掛目錄（marketplace）；要手動更新，請執行 `/plugin marketplace update mirrorstack-skills`。
+當你處理模組時，技能會自動啟動。在 Claude Code 中也可以用 `/mirrorstack:mirrorstack-module` 執行它。除非你開啟自動更新，否則 Claude Code 不會自動更新第三方的外掛目錄（marketplace）；要手動更新，請執行 `/plugin marketplace update mira-skills`。
 
 ### 技能：`mirrorstack-module`
 
@@ -138,4 +138,4 @@ Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用
 
 ### 授權條款
 
-授權條款：待公布。
+[Apache License 2.0](LICENSE)。
