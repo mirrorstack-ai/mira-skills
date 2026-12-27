@@ -331,7 +331,7 @@ def check_tier_x(path, lines, start=1):
             warn(path, "names something a skill must never recommend (%s) outside a 'never / do not' context" % hit.group(0), n)
 
 
-# A deploy-like command may appear in a skill only as a hand-off (owner's rule OD-1): the agent writes it and the user
+# A deploy-like command may appear in a skill only as a hand-off: the agent writes it and the user
 # runs it. Every line that names one must say so in the same line (or carry the never-run marker), and no line may
 # tell the agent to run it. This scans the prose, tables and code blocks of SKILL.md and every reference, not only
 # the 'Before anything outward or irreversible' section.
@@ -386,7 +386,7 @@ def check_handoff(path, lines, start=1):
 
 
 
-# Deploy-like commands the skill must hand to the user and never run itself (owner's rule OD-1).
+# Deploy-like commands the skill must hand to the user and never run itself.
 HANDOFF_COMMANDS = ["module deploy", "module move", "module redeploy", "apps web deploy"]
 # The other outward commands: the confirm section must still name them, with an explicit yes.
 CONFIRM_COMMANDS = ["module rename", "uninstall", "deleting"]

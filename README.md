@@ -36,7 +36,7 @@ Everything a command does is left to the CLI: signing in, creating or registerin
 
 ## Safety: the skill never deploys; you do
 
-- `module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live. The skill never runs these four, for any reason, and a "yes" in chat does not change that: it writes the exact command, says what it changes, and hands it to you to run in your own terminal. This is the owner's rule for now (the module design and implement workflow is not stable yet).
+- `module deploy`, `module move`, `module redeploy` and `apps web deploy` put a module version or a website live. The skill never runs these four, for any reason, and a "yes" in chat does not change that: it writes the exact command, says what it changes, and hands it to you to run in your own terminal.
 - Before `module rename`, uninstalling a module or deleting data, the skill shows you the exact command, says what it changes and waits for your explicit yes. A "go ahead" given before the command was shown does not count. The same holds for anything else that writes to your account, goes online or cannot be undone.
 - It never adds `-y` or `--yes` to those commands and never passes `--allow-downgrade` on its own.
 - Honest limit: if you are already signed in to the CLI on this same machine, the agent could technically type a hand-off command itself. The only thing stopping that is this rule, not a technical barrier.
@@ -107,7 +107,7 @@ Codex 與 Cursor 的外掛套件已列入規劃，目前尚未提供；請改用
 
 ### 安全：技能絕不會部署；由你自己執行
 
-- `module deploy`、`module move`、`module redeploy` 與 `apps web deploy` 會讓模組版本或網站上線。技能絕不會執行這四個命令，不論任何理由；在聊天中說「好」也不會改變這點：它會寫出確切的命令、說明它會改變什麼，並交給你在自己的終端機執行。這是目前的業主規則（模組的設計與實作流程尚未穩定），日後可能重新檢視。
+- `module deploy`、`module move`、`module redeploy` 與 `apps web deploy` 會讓模組版本或網站上線。技能絕不會執行這四個命令，不論任何理由；在聊天中說「好」也不會改變這點：它會寫出確切的命令、說明它會改變什麼，並交給你在自己的終端機執行。
 - 在執行 `module rename`、解除安裝模組或刪除資料之前，技能會把確切的命令呈現給你、說明它會改變什麼，並等待你明確地說「好」。在命令呈現之前就說的「直接做吧」不算數。任何其他會寫入你的帳號、讓內容上線或無法復原的操作也一樣。
 - 這些命令絕不會加上 `-y` 或 `--yes`，也不會自行加上 `--allow-downgrade`。
 - 誠實面對限制：如果你已經在同一台機器上登入 CLI，代理技術上仍可以自行輸入要交接的命令。唯一的阻止方式就是這條規則，而不是技術上的限制。
