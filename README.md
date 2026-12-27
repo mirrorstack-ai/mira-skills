@@ -8,6 +8,9 @@ An agent skill that helps an AI coding agent write [MirrorStack](https://mirrors
 
 The skill follows the open [Agent Skills](https://agentskills.io) format (`skills/<name>/SKILL.md`), so one copy works in Claude Code, Gemini CLI, Codex, Cursor and other agents that read skills.
 
+> [!WARNING]
+> **Breaking change ahead.** MirrorStack v2 is planned for the end of June 2027 and changes how modules are written. This skill and the modules you write with it today will need changes then. Until v2 is out, use the skill as it is. [Why v2 of the SDK is a breaking change](https://mirrorstack.ai/blog/why-v2-breaks-things)
+
 Status: early (version 0.1.0). It needs the `mirrorstack` CLI (install steps are in the [CLI's README](https://github.com/mirrorstack-ai/mirrorstack-cli)) and Go 1.26 or newer.
 
 ## Install
@@ -78,6 +81,9 @@ Console: [account.mirrorstack.ai](https://account.mirrorstack.ai) (sign in, user
 **CLI 優先。** `mirrorstack` 命令列工具（CLI）是命令的唯一依據，所以技能只會要求代理去詢問 CLI（`mirrorstack --help`），絕不抄寫用法、旗標或輸出；技能只負責 CLI 做不到的事，也就是用 SDK 撰寫模組程式碼。
 
 技能採用開放的 [Agent Skills](https://agentskills.io) 格式（`skills/<name>/SKILL.md`），因此同一份內容可用於 Claude Code、Gemini CLI、Codex、Cursor，以及其他會讀取技能的代理。
+
+> [!WARNING]
+> **之後會有不相容的改版。** MirrorStack v2 預計 2027 年 6 月底前推出，模組的寫法會改變。這個技能，還有你現在用它寫的模組，到時候都要跟著改。v2 推出以前，照現在的方式使用就好。[為什麼 SDK 到 v2 要大改](https://mirrorstack.ai/zh-tw/blog/why-v2-breaks-things)
 
 狀態：早期版本（0.1.0）。需要安裝 `mirrorstack` CLI（安裝步驟在 [CLI 的 README](https://github.com/mirrorstack-ai/mirrorstack-cli)）與 Go 1.26 或更新版本。
 
